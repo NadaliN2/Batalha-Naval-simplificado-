@@ -3,7 +3,7 @@
 #define mapa 3
 
 int main() {
-    int matriz_p1[mapa][mapa], matriz_p2[mapa][mapa], verificar_p1, verificar_p2, ad, i, j;
+    int matriz_p1[mapa][mapa], matriz_p2[mapa][mapa], verificar_p1 = 0, verificar_p2 = 0, ad, i, j;
     
     for(i = 0; i < mapa; i++) {
         for(j = 0; j < mapa; j++) {
