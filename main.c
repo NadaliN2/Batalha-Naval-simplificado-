@@ -94,7 +94,7 @@ int main() {
         }
         
         if (verificar_p1 == (mapa * mapa)) {
-            printf("O Player 1, Venceu!");
+            printf("O Player 2, Venceu!");
             break;
         }
         
