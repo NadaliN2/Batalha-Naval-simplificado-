@@ -15,9 +15,15 @@ int main() {
     printf("Player 1, agora e sua vez de adcionar uma estrutura no seu mapa 3x3.\n");
     printf("para colocar a estrutura, basta digitar dois numeros, com espaco, para colocar no seu mapa: \n");
     for(ad = 0; ad < mapa; ad++) {
-        printf("(atualmente voce tem %d estrutura, no seu mapa)\n", ad);
+        printf("(atualmente voce tem %d estrutura de %d, no seu mapa)\n", ad, mapa);
         scanf("%d %d", &i, &j);
-        matriz_p1[i][j] = 1;
+        if (matriz_p1[i][j] == 0) {
+            printf("estrutura adicionada com sucesso.\n");
+            matriz_p1[i][j] = 1;    
+        } else {
+            printf("neste local voce ja adicionou uma estrutura.\n");
+            ad--;
+        }
     }
     
     printf("\nseu mapa atual, Player 1:\n");
@@ -28,12 +34,20 @@ int main() {
         printf("\n");
     }
     
+    printf("\n");
+    
     printf("Player 2, agora e sua vez de adcionar uma estrutura no seu mapa 3x3.\n");
     printf("para colocar a estrutura, basta digitar dois numeros, com espaco, para colocar no seu mapa: \n");
     for(ad = 0; ad < mapa; ad++) {
-        printf("(atualmente voce tem %d estruta, no seu mapa)\n", ad);
+        printf("(atualmente voce tem %d estruta de %d, no seu mapa)\n", ad, mapa);
         scanf("%d %d", &i, &j);
-        matriz_p2[i][j] = 1;
+        if (matriz_p2[i][j] == 0) {
+            printf("estrutura adicionada com sucesso.\n");
+            matriz_p2[i][j] = 1;    
+        } else {
+            printf("neste local, voce ja adicionou uma estrutura.\n");
+            ad--;
+        }
     }
     
     printf("\nseu mapa atual, Player 2:\n");
