@@ -2,87 +2,14 @@
 #include <stdbool.h>
 #define mapa 3
 
-void criar_mapa();
-void mostrar_mapa();
-void ad_mapa();
-int verificar();
-void atacar_mapa();
-
-void criar_mapa(int matriz_p[][mapa]) {
-	int i, j;
-	for(i = 0; i < mapa; i++) {
-		for(j = 0; j < mapa; j++) {
-			matriz_p[i][j] = 0;
-		}
-	}
-}
-
-void mostrar_mapa(int matriz_p[][mapa]) {
-	int i, j;
-	for(i = 0; i < mapa; i++) {
-		for(j = 0; j < mapa; j++) {
-			printf("%d ", matriz_p[i][j]);
-		}
-		printf("\n");
-	}
-}
-
-void ad_mapa(int matriz_p[][mapa]) {
-	int ad, i = 0, j = 0;
-	for(ad = 0; ad < mapa; ad++) {
-		printf("(atualmente voce tem %d estrutura de %d, no seu mapa)\n", ad, mapa);
-		scanf("%d %d", &i, &j);
-
-		if(i >= mapa || i < (mapa - mapa) || j >= mapa || j < (mapa - mapa)) {
-			printf("\naonde voce colocou a estruta, esta fora do mapa:\n");
-			ad--;
-		} else {
-			if (matriz_p[i][j] == 0) {
-				printf("estrutura adicionada com sucesso.\n");
-				matriz_p[i][j] = 1;
-			} else {
-				printf("neste local, voce ja adicionou uma estrutura.\n");
-				ad--;
-			}
-		}
-	}
-}
-
-int verificar(int matriz_p[][mapa]) {
-	int verificar_p = 0, i, j;
-	for(i = 0; i < mapa; i++) {
-		for(j = 0; j < mapa; j++) {
-			if (matriz_p[i][j] != 1) {
-				verificar_p++;
-			}
-		}
-	}
-	return verificar_p;
-}
-
-void atacar_mapa(int matriz_p[][mapa]) {
-    int i, j;
-    for(int atk = 0; atk < 1; atk++) {
-        scanf("%d %d", &i, &j);
-        if(i >= mapa || i < (mapa - mapa) || j >= mapa || j < (mapa - mapa)) {
-            printf("\naonde voce atacou, esta fora do mapa, tente de novo\n");
-            atk--;
-        } else {
-        	if (matriz_p[i][j] == 1) {
-        		printf("voce acertou uma estrutura\n");
-        		matriz_p[i][j] = -1;
-        	} else if(matriz_p[i][j] == 0) {
-        		printf("voce nao acertou nenhuma estrutura\n");
-        		matriz_p[i][j] = -1;
-        	} else {
-        		printf("voce acertou um local que ja tinha marcado\n");
-        	}
-        }
-    }
-}
+void criar_mapa(int matriz_p[][mapa]);
+void mostrar_mapa(int matriz_p[][mapa]);
+void ad_mapa(int matriz_p[][mapa]);
+bool verificar(int matriz_p[][mapa]);
+void atacar_mapa(int matriz_p[][mapa]);
 
 int main() {
-	int matriz_p1[mapa][mapa], matriz_p2[mapa][mapa], verificar_p1 = 0, verificar_p2 = 0, i, j;
+	int matriz_p1[mapa][mapa], matriz_p2[mapa][mapa];
 
 	criar_mapa(matriz_p1);
 	criar_mapa(matriz_p2);
@@ -109,10 +36,8 @@ int main() {
 		printf("digite dois numeros, com espaco, para acertar uma estrutura do Player 2: \n");
 		atacar_mapa(matriz_p2);
 
-		verificar_p2 = verificar(matriz_p2);
 
-
-		if (verificar_p2 == (mapa * mapa)) {
+		if (verificar(matriz_p2)) {
 			printf("O Player 1, Venceu!");
 			break;
 		}
@@ -121,15 +46,85 @@ int main() {
 		printf("digite dois numeros, com espaco, para acertar uma estrutura do Player 1: \n");
 		atacar_mapa(matriz_p1);
 
-		verificar_p1 = verificar(matriz_p1);
-
-		if (verificar_p1 == (mapa * mapa)) {
+		if (verificar(matriz_p1)) {
 			printf("O Player 2, Venceu!");
 			break;
 		}
-
-		verificar_p1 = 0;
-		verificar_p2 = 0;
 	}
 	return 0;
+}
+
+void criar_mapa(int matriz_p[][mapa]) {
+	int i, j;
+	for(i = 0; i < mapa; i++) {
+		for(j = 0; j < mapa; j++) {
+			matriz_p[i][j] = 0;
+		}
+	}
+}
+
+void mostrar_mapa(int matriz_p[][mapa]) {
+	int i, j;
+	for(i = 0; i < mapa; i++) {
+		for(j = 0; j < mapa; j++) {
+			printf("%d ", matriz_p[i][j]);
+		}
+		printf("\n");
+	}
+}
+
+void ad_mapa(int matriz_p[][mapa]) {
+	int ad, i = 0, j = 0;
+	for(ad = 0; ad < mapa; ad++) {
+		printf("(atualmente voce tem %d estrutura de %d, no seu mapa)\n", ad, mapa);
+		scanf("%d %d", &i, &j);
+
+		if(i >= mapa || i < 0 || j >= mapa || j < 0) {
+			printf("\naonde voce colocou a estruta, esta fora do mapa:\n");
+			ad--;
+		} else {
+			if (matriz_p[i][j] == 0) {
+				printf("estrutura adicionada com sucesso.\n");
+				matriz_p[i][j] = 1;
+			} else {
+				printf("neste local, voce ja adicionou uma estrutura.\n");
+				ad--;
+			}
+		}
+	}
+}
+
+bool verificar(int matriz_p[][mapa]) {
+	int verificar_p = 0, i, j;
+	for(i = 0; i < mapa; i++) {
+		for(j = 0; j < mapa; j++) {
+			if (matriz_p[i][j] == 1) {
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+void atacar_mapa(int matriz_p[][mapa]) {
+    int i, j;
+    bool atk = true;
+    do {
+        scanf("%d %d", &i, &j);
+        if(i >= mapa || i < 0 || j >= mapa || j < 0) {
+            printf("\naonde voce atacou, esta fora do mapa, tente de novo\n");
+            atk = false;
+        } else {
+        	if (matriz_p[i][j] == 1) {
+        		printf("voce acertou uma estrutura\n");
+        		matriz_p[i][j] = -1;
+        	} else if(matriz_p[i][j] == 0) {
+        		printf("voce nao acertou nenhuma estrutura\n");
+        		matriz_p[i][j] = -1;
+        	} else {
+        		printf("voce acertou um local que ja tinha marcado\n");
+        	}
+        	atk = true;
+        }
+    } while (!atk);
 }
