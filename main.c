@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <string.h>
 
+#define aux 10
 #define mapa 3
 #define nome 50
 
@@ -15,14 +16,13 @@ void atacar_mapa(int matriz_p[][mapa]);
 
 typedef struct {
     char player_1[nome], player_2[nome];
-    int pontos_p1, pontos_p2;
+    int pontos_p1, pontos_p2, matriz_p1[mapa][mapa], matriz_p2[mapa][mapa], melhor_3_p1, melhor_3_p2;
 } players;
 
 int main() {
     players p;
-    p.pontos_p1 = 0; p.pontos_p2 = 0;
-	int matriz_p1[mapa][mapa], matriz_p2[mapa][mapa], melhor_3_p1 = 0, melhor_3_p2 = 0;
-	char jogar[10];
+    p.pontos_p1 = 0, p.pontos_p2 = 0, p.melhor_3_p1 = 0, p.melhor_3_p2 = 0;
+	char jogar[aux];
 	
 	printf("Digite o nome do Player 1: ");
 	nome_player(p.player_1);
@@ -49,69 +49,68 @@ int main() {
             continue;
         }
         do {
-        	criar_mapa(matriz_p1);
-        	criar_mapa(matriz_p2);
+        	criar_mapa(p.matriz_p1);
+        	criar_mapa(p.matriz_p2);
         	
-        	printf("\natualmente, %s ganhou %d rodadas, e %s ganhou %d rodadas\n", p.player_1, melhor_3_p1, p.player_2, melhor_3_p2);
+        	printf("\natualmente, %s ganhou %d rodadas, e %s ganhou %d rodadas\n", p.player_1, p.melhor_3_p1, p.player_2, p.melhor_3_p2);
         
         	printf("\n%s, agora e sua vez de adicionar uma estrutura no seu mapa 3x3, indo de 0 a %d.\n", p.player_1, mapa - 1);
         	printf("para colocar a estrutura, basta digitar dois numeros, com espaco, para colocar no seu mapa: \n");
-        	ad_mapa(matriz_p1);
+        	ad_mapa(p.matriz_p1);
         
         	printf("\nseu mapa atual, %s:\n", p.player_1);
-        	mostrar_mapa(matriz_p1);
+        	mostrar_mapa(p.matriz_p1);
         
         	printf("\n");
         
         	printf("\n%s, agora e sua vez de adicionar uma estrutura no seu mapa 3x3 0 a %d.\n", p.player_2, mapa - 1 );
         	printf("para colocar a estrutura, basta digitar dois numeros, com espaco, para colocar no seu mapa: \n");
-        	ad_mapa(matriz_p2);
+        	ad_mapa(p.matriz_p2);
         
         	printf("\nseu mapa atual, %s:\n", p.player_2);
-        	mostrar_mapa(matriz_p2);
+        	mostrar_mapa(p.matriz_p2);
         
         	printf("\no jogo agora vai comecar.\n");
     	
     	    while (true) {
         		printf("\n%s, agora é sua vez.\n", p.player_1);
         		printf("digite dois numeros, com espaco, para acertar uma estrutura do %s: \n", p.player_2);
-        		atacar_mapa(matriz_p2);
+        		atacar_mapa(p.matriz_p2);
         
-        		if (verificar(matriz_p2)) {
+        		if (verificar(p.matriz_p2)) {
         			printf("O %s, Venceu essa rodada!\n", p.player_1);
-        			melhor_3_p1++;
+        			p.melhor_3_p1++;
         			break;
         		}
         
         		printf("\n%s, agora é sua vez.\n", p.player_2);
         		printf("digite dois numeros, com espaco, para acertar uma estrutura do %s: \n", p.player_1);
-        		atacar_mapa(matriz_p1);
+        		atacar_mapa(p.matriz_p1);
         
-        		if (verificar(matriz_p1)) {
+        		if (verificar(p.matriz_p1)) {
         			printf("O %s, Venceu essa rodada!\n", p.player_2);
-        			melhor_3_p2++;
+        			p.melhor_3_p2++;
         			break;
         		}
     	    }
-    	} while (melhor_3_p1 < 2 && melhor_3_p2 < 2);
+    	} while (p.melhor_3_p1 < 2 && p.melhor_3_p2 < 2);
     	
-    	if(melhor_3_p1 == 2) {
+    	if(p.melhor_3_p1 == 2) {
     	    printf("%s Venceu!", p.player_1);
     	    p.pontos_p1++;
-    	} else if (melhor_3_p2 == 2) {
-    	    printf("%s Venceu!", p.player_p2);
+    	} else if (p.melhor_3_p2 == 2) {
+    	    printf("%s Venceu!", p.player_2);
     	    p.pontos_p2++;
     	}
     	
-    	melhor_3_p1 = 0;
-    	melhor_3_p2 = 0;
+    	p.melhor_3_p1 = 0;
+    	p.melhor_3_p2 = 0;
 	}
 	return 0;
 }
 
 void comecar_jogo(char *jogo) {
-    fgets(jogo, nome, stdin);
-    fflush(stdin);
+    fgets(jogo, aux, stdin);
     
     if(jogo != NULL) {
         jogo[strcspn(jogo, "\n")] = '\0';
@@ -120,7 +119,6 @@ void comecar_jogo(char *jogo) {
 
 void nome_player(char *player) {
     fgets(player, nome, stdin);
-    fflush(stdin);
     
     if(player != NULL) {
         player[strcspn(player, "\n")] = '\0';
@@ -170,7 +168,7 @@ void ad_mapa(int matriz_p[][mapa]) {
 }
 
 bool verificar(int matriz_p[][mapa]) {
-	int verificar_p = 0, i, j;
+	int i, j;
 	for(i = 0; i < mapa; i++) {
 		for(j = 0; j < mapa; j++) {
 			if (matriz_p[i][j] == 1) {
